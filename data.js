@@ -315,7 +315,7 @@ window.BH_DATA = {
 
   // Social accounts. Leave url "" until confirmed; the card shows "Link coming soon".
   social: [
-    { platform: "LinkedIn", handle: "Business History", url: "https://www.linkedin.com/company/business-history/", note: "New issues and calls for proposals." },
+    { platform: "LinkedIn", handle: "Business History", url: "https://www.linkedin.com/company/business-history/", note: "Connect with us and share the word on new research." },
     { platform: "Bluesky", handle: "@businesshistory.bsky.social", url: "https://bsky.app/profile/businesshistory.bsky.social", note: "Follow us on Bluesky." }
   ],
   hashtag: "#bizhis",
