@@ -315,10 +315,24 @@ window.BH_DATA = {
 
   // Social accounts. Leave url "" until confirmed; the card shows "Link coming soon".
   social: [
-    { platform: "LinkedIn", handle: "Business History", url: "https://www.linkedin.com/company/business-history/", note: "Connect with us and share the word on new research." },
-    { platform: "Bluesky", handle: "@businesshistory.bsky.social", url: "https://bsky.app/profile/businesshistory.bsky.social", note: "Follow us on Bluesky." }
+    { platform: "LinkedIn", handle: "Business History", url: "https://www.linkedin.com/company/business-history/", note: "New issues and calls for proposals." },
+    { platform: "Bluesky", handle: "@businesshistory.bsky.social", url: "https://bsky.app/profile/businesshistory.bsky.social", note: "Follow us on Bluesky." },
+    { platform: "YouTube", handle: "@businesshistory_journal", url: "https://www.youtube.com/@businesshistory_journal", note: "Video abstracts from our authors." }
   ],
   hashtag: "#bizhis",
+
+  /* Video abstracts, shown as boxes under the social media links.
+     featured: paste YouTube links of the videos to show, e.g. ["https://www.youtube.com/watch?v=XXXXXXXXXXX", "..."].
+     If featured is empty, the first box plays the channel's latest uploads and the second links to the channel. */
+  videos: {
+    channel: "https://www.youtube.com/@businesshistory_journal",
+    playlist: "UUgkez2OAAgFNX0FTMdCtAMg",
+    featured: [
+      "https://youtu.be/EQkflpfo9TQ",
+      "https://youtube.com/shorts/1EbrXE1lsww",
+      "https://youtube.com/shorts/BXWWdFQ-PAM"
+    ]
+  },
 
   /* Selected posts from our social media, newest first. Add by hand:
      copy the text (or a short excerpt), the date and the post's link.

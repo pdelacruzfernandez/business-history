@@ -28,10 +28,10 @@
   .bar{display:flex;align-items:center;justify-content:space-between;gap:16px;height:64px}
   .bar .brand img{height:42px;width:auto;border:2px solid #fff}
   nav ul{display:flex;gap:4px;list-style:none;margin:0;padding:0}
-  nav a{color:#e9eefb;text-decoration:none;font-weight:600;font-size:14px;padding:8px 12px;border-radius:8px;display:block}
+  nav a{color:#e9eefb;text-decoration:none;font-weight:600;font-size:14px;padding:8px 10px;white-space:nowrap;border-radius:8px;display:block}
   nav a:hover{background:rgba(255,255,255,.12);color:#fff}
   .menu-btn{display:none;background:none;border:1px solid rgba(255,255,255,.5);color:#fff;border-radius:8px;padding:8px 14px;font:600 14px var(--sans);cursor:pointer;min-height:44px}
-  @media(max-width:900px){
+  @media(max-width:1180px){
     .menu-btn{display:block}
     nav{position:absolute;left:0;right:0;top:64px;background:var(--navy);display:none;padding:8px 16px 16px}
     nav.open{display:block}
@@ -170,6 +170,15 @@
   .post .pm b{color:var(--navy)}
   .post p{margin:0;font-size:15px;color:#33405c}
   .post a{font-weight:700;font-size:14px;margin-top:auto}
+
+  /* videos */
+  .vids{grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr))}
+  .vid{position:relative;aspect-ratio:16/9;border-radius:var(--r);overflow:hidden;background:var(--navy);box-shadow:0 10px 30px rgba(22,68,120,.14)}
+  .vid iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+  .vid .vfall{position:absolute;inset:0;display:grid;place-items:center;text-align:center;color:#fff;padding:24px;text-decoration:none}
+  .vid .vfall b{display:block;font:700 19px var(--serif);margin-top:12px}
+  .btn.vbtn{background:var(--navy);color:#fff}
+  .btn.vbtn:hover{background:var(--blue)}
 
   /* social */
   .soc{display:flex;gap:14px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:20px;text-decoration:none;color:inherit}
@@ -339,6 +348,9 @@
       </div>
       <div class="grid" id="socGrid"></div>
 
+      <h3 class="sub" id="vidTitle">Video abstracts</h3>
+      <div class="grid vids" id="vidBox"></div>
+
       <h3 class="sub" id="postsTitle">From our social media</h3>
       <div class="grid" id="posts"></div>
 
@@ -458,6 +470,21 @@
       + (a.dates && a.dates.length ? `<dl>${a.dates.map(d => `<dt>${esc(d.label)}</dt><dd>${esc(d.date)}</dd>`).join("")}</dl>` : "")
       + (a.url ? linkTo(a.url, a.url.charAt(0) === "#" ? "Read the guidelines →" : "Full details →") : "") + `</article>`;
   }).join("") : `<div class="box small">No announcements at the moment.</div>`;
+
+  /* videos */
+  const V = D.videos;
+  if (V) {
+    const live = /businesshistory\.info$|github\.io$/.test(location.hostname);
+    const frame = (src, title) => `<div class="vid"><iframe src="${esc(src)}" title="${esc(title)}" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe></div>`;
+    const card = (label) => `<div class="vid"><a class="vfall" href="${esc(V.channel)}" target="_blank" rel="noopener"><span><svg width="56" height="56" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="#4EB6B0"/><path d="M26 20l18 12-18 12z" fill="#08333a"/></svg><b>${esc(label)}</b></span></a></div>`;
+    const ytId = u => { const m = String(u).match(/(?:v=|youtu\.be\/|shorts\/|embed\/)([\w-]{11})/); return m ? m[1] : (/^[\w-]{11}$/.test(u) ? u : ""); };
+    const feat = (V.featured || []).map(ytId).filter(Boolean);
+    let boxes;
+    if (!live) boxes = (feat.length ? feat : [0, 1]).map(() => card("Watch on YouTube"));
+    else if (feat.length) boxes = feat.map(id => frame(`https://www.youtube-nocookie.com/embed/${id}`, "Business History video abstract"));
+    else boxes = [frame(`https://www.youtube-nocookie.com/embed/videoseries?list=${V.playlist}`, "Business History video abstracts"), card("All video abstracts on YouTube")];
+    $("vidBox").innerHTML = boxes.join("");
+  } else { $("vidTitle").hidden = true; $("vidBox").hidden = true; }
 
   /* posts */
   $("posts").innerHTML = D.posts.map(p => `<div class="box post"><div class="pm"><b>${esc(p.platform)}</b><span>${esc(fmtYM(p.date))}</span></div><p>${esc(p.text)}</p>${p.url ? ext(p.url, "View post →") : ""}</div>`).join("");
