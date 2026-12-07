@@ -262,6 +262,20 @@ window.BH_DATA = {
      status (optional): "open", "in progress", "closed". dates (optional): key milestones. */
   announcements: [
     {
+      tag: "Call for applications",
+      title: "Crafting Business History: An Emerging Scholars Initiative",
+      posted: "2026-12",
+      status: "Open",
+      text: "The editorial team supports early-career scholars writing their first article for Business History, with editorial mentoring, peer learning and structured feedback. Open to scholars who completed their PhD in the last five years and doctoral candidates expecting to finish within two years, who have not yet published in Business History. Stipends are available on application. Questions: Ian Jones (University of Sheffield).",
+      dates: [
+        { label: "Applications close", date: "1 Mar 2027, noon CET" },
+        { label: "Participants selected", date: "12 Mar 2027" },
+        { label: "Workshop", date: "Aug 2027" },
+        { label: "Full papers due", date: "31 Dec 2027" }
+      ],
+      url: "https://craft-history-application-portal.lovable.app/"
+    },
+    {
       tag: "Call for papers",
       title: "Indigenous entrepreneurship under colonialism and beyond: institutional negotiation, exclusion and resilience",
       posted: "2026-06",
@@ -297,22 +311,6 @@ window.BH_DATA = {
       dates: [],
       url: "#guidelines"
     },
-    {
-      tag: "Forthcoming",
-      title: "Special issues on the way",
-      posted: "2025-12",
-      text: "Coming soon in Business History: Business and Finance in Latin America, from the Oil Shock to the Debt Crisis; the historical foundations of social entrepreneurship; Where Have All the Business Women Gone? Women and Business in the long 20th century; In the Absence of Archives; Businesses, banks and the making of Europe's Economic and Monetary Union, 1957–1992; Globalisation, varieties of economic nationalism and big business, 1870–2022; Chandler Redux?; Business History and Imperialism; and Sustainability Transitions in Business History.",
-      dates: [],
-      url: ""
-    },
-    {
-      tag: "News",
-      title: "Book reviews: Ian Jones is the new Book Reviews Editor",
-      posted: "2026",
-      text: "Publishers, authors and prospective reviewers can contact Ian Jones (University of Sheffield) about books for review.",
-      dates: [],
-      url: ""
-    }
   ],
 
   // Social accounts. Leave url "" until confirmed; the card shows "Link coming soon".
