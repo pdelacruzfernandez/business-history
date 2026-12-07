@@ -63,7 +63,7 @@ window.BH_DATA = {
     { name: "Ian Jones", group: "Associate Editors", role: "Book Reviews Editor", affiliation: "University of Sheffield", country: "UK",
       bio: "Ian Jones is Lecturer in Strategy at the University of Sheffield, UK. His research interests include British banking, uses of the past, corporate archives, organisational memory, corporate philanthropy, the history of the wrestling industry, and the history of the British video games industry.",
       links: [ { text: "LinkedIn", url: "https://www.linkedin.com/in/ian-jones-aa8a9b8a/" } ] },
-    { name: "Adam Nix", group: "Associate Editors", affiliation: "University of Birmingham", country: "UK", bio: "", links: [] },
+    { name: "Adam Nix", group: "Associate Editors", affiliation: "University of Birmingham", country: "UK", bio: "Adam Nix is an Associate Professor of Responsible Business at Birmingham Business School. His work focuses on organisations and their relationship with political and market environments, and he has also published extensively on the use of digital archives and sources. Adam was previously the book reviews editor at Business History ", links: [] },
     { name: "Kevin D. Tennent", group: "Associate Editors", affiliation: "University of York", country: "UK", bio: "", links: [] },
     { name: "Heidi Tworek", group: "Associate Editors", affiliation: "University of British Columbia", country: "Canada", bio: "", links: [] },
     { name: "Sean H. Vanatta", group: "Associate Editors", affiliation: "University of Glasgow", country: "UK", bio: "", links: [] },
