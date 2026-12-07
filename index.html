@@ -15,6 +15,7 @@
     --r:14px;
   }
   *{box-sizing:border-box;min-width:0}
+  [hidden]{display:none!important}
   html{scroll-behavior:smooth;scroll-padding-top:76px}
   body{margin:0;font-family:var(--sans);color:var(--ink);background:var(--white);line-height:1.6;font-size:16px;overflow-x:clip}
   img{max-width:100%;display:block}
@@ -51,7 +52,7 @@
   .btn.ghost:hover{background:rgba(255,255,255,.14)}
   .hero-logo{justify-self:end}
   .hero-logo img{width:min(340px,100%);border:3px solid #fff;box-shadow:0 18px 40px rgba(5,20,45,.35)}
-  .stats{display:grid;grid-template-columns:repeat(3,1fr);background:var(--white);border-radius:var(--r);box-shadow:0 10px 30px rgba(22,68,120,.14);margin:-40px auto 0;position:relative;max-width:900px;overflow:hidden}
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);background:var(--white);border-radius:var(--r);box-shadow:0 10px 30px rgba(22,68,120,.14);margin:-40px auto 0;position:relative;max-width:1000px;overflow:hidden}
   .stat{padding:22px 24px;text-align:center;border-right:1px solid var(--line)}
   .stat:last-child{border-right:0}
   .stat b{display:block;font:700 28px var(--serif);color:var(--blue)}
@@ -59,8 +60,9 @@
   @media(max-width:820px){
     .hero .wrap{grid-template-columns:1fr;padding-top:48px;padding-bottom:64px}
     .hero-logo{justify-self:start;order:-1}.hero-logo img{width:200px}
-    .stats{grid-template-columns:1fr;margin-top:-28px}
+    .stats{grid-template-columns:1fr 1fr;margin-top:-28px}
     .stat{border-right:0;border-bottom:1px solid var(--line)}
+    .stat:nth-child(odd){border-right:1px solid var(--line)}
   }
 
   section{padding:72px 0}
@@ -78,6 +80,7 @@
   .latest{display:flex;gap:24px;align-items:center;justify-content:space-between;flex-wrap:wrap;background:var(--navy);color:#fff;border-radius:var(--r);padding:28px 32px}
   .latest h2{color:#fff;font-size:clamp(22px,2.6vw,28px)}
   .latest p{margin:6px 0 0;color:#dfe7f7;max-width:38em}
+  .stylebox{margin-bottom:24px;background:var(--deep)}
 
   /* article types */
   .pub svg{width:40px;height:40px;margin-bottom:10px}
@@ -92,7 +95,14 @@
   .ed h3{font-size:18px}
   .ed .aff{font-size:14px;color:var(--muted);margin-top:2px}
   .ed .role{font-family:"Kaushan Script",cursive;color:var(--deep);font-size:17px;margin:4px 0 0}
-  .ed .bio{font-size:14.5px;margin:10px 0 0;color:#33405c}
+  .ed .bio{font-size:14.5px;margin:8px 0 0;color:#33405c}
+  .ed>div:last-child{flex:1}
+  .edbio{margin-top:10px}
+  .edbio summary{cursor:pointer;list-style:none;display:inline-flex;align-items:center;gap:6px;font:600 13.5px var(--sans);color:var(--blue);min-height:32px}
+  .edbio summary::-webkit-details-marker{display:none}
+  .edbio summary::before{content:"+";display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;border:1.5px solid var(--blue);font-size:14px;line-height:1}
+  .edbio[open] summary::before{content:"–"}
+  .edlinks{margin:8px 0 0;font-size:14px;font-weight:600}
 
   /* process */
   .steps{list-style:none;margin:0;padding:0;counter-reset:s;display:grid;gap:0}
@@ -106,7 +116,8 @@
   /* special issues */
   .deadline{display:flex;gap:16px;align-items:center;background:#fff;border:1px solid var(--line);border-left:5px solid var(--teal);border-radius:var(--r);padding:18px 22px;margin-bottom:20px}
   .deadline b{font:700 26px var(--serif);color:var(--navy);white-space:nowrap}
-  .deadline span{color:#33405c;font-size:15px}
+  .deadline span{color:#33405c;font-size:15px;flex:1 1 220px}
+  @media(max-width:600px){.deadline{flex-direction:column;align-items:flex-start;gap:6px}.deadline span{flex:none}}
   ul.check{margin:0;padding:0;list-style:none;display:grid;gap:10px}
   ul.check li{position:relative;padding-left:28px;font-size:15px;color:#33405c}
   ul.check li::before{content:"";position:absolute;left:4px;top:7px;width:12px;height:7px;border-left:2.5px solid var(--teal);border-bottom:2.5px solid var(--teal);transform:rotate(-45deg)}
@@ -206,7 +217,7 @@
         <h1>Business History</h1>
         <p class="lead" id="tagline"></p>
         <div class="btns">
-          <a class="btn primary" href="#guidelines">Guidelines for authors</a>
+          <a class="btn primary" href="#guidelines">Instructions for authors</a>
           <a class="btn ghost" href="#news">Calls and announcements</a>
         </div>
       </div>
@@ -217,18 +228,14 @@
 
   <section id="about">
     <div class="wrap">
-      <div class="two">
-        <div>
-          <div class="kicker">About the journal</div>
-          <h2 style="margin-bottom:16px">How organizations change over time</h2>
-          <p id="aboutText" style="font-size:17px;color:#33405c;margin:0 0 10px"></p>
-          <p class="small" id="aboutMeta"></p>
-        </div>
-        <div>
-          <div class="kicker">What we publish</div>
-          <div class="grid" id="pubGrid" style="grid-template-columns:repeat(auto-fill,minmax(min(220px,100%),1fr));gap:14px"></div>
-        </div>
+      <div style="max-width:820px">
+        <div class="kicker">About the journal</div>
+        <h2 style="margin-bottom:16px">How organizations change over time</h2>
+        <p id="aboutText" style="font-size:17px;color:#33405c;margin:0 0 10px"></p>
+        <p class="small" id="aboutMeta"></p>
       </div>
+      <div class="kicker" style="margin-top:36px">What we publish</div>
+      <div class="grid" id="pubGrid" style="grid-template-columns:repeat(auto-fill,minmax(min(300px,100%),1fr));gap:14px"></div>
       <div class="latest" style="margin-top:44px">
         <div>
           <h2>Looking for articles?</h2>
@@ -265,7 +272,14 @@
       <div class="head">
         <div class="kicker">Instructions for authors</div>
         <h2>Instructions for authors, by type of contribution</h2>
-        <p>What to know before you write or submit. The publisher's Instructions for Authors remain the official version.</p>
+        <p>What to know before you write or submit. Choose a type of contribution to see its guidelines. Taylor &amp; Francis's own author instructions remain the official version.</p>
+      </div>
+      <div class="latest stylebox" id="styleBox" hidden>
+        <div>
+          <h2>Journal style sheet</h2>
+          <p>Accepted authors: check your referencing, footnotes and formatting against the journal's style sheet before you send your final version.</p>
+        </div>
+        <a class="btn primary" id="styleLink" href="#" target="_blank" rel="noopener">Open the style sheet (PDF) →</a>
       </div>
       <div class="guides" id="guides"></div>
       <div class="deadline" style="margin-top:24px"><b>1 September</b><span>Annual deadline for special issue proposals. Past special issues: <a id="siPast" href="#" target="_blank" rel="noopener">browse on Taylor &amp; Francis</a>.</span></div>
@@ -286,7 +300,7 @@
         <h3 style="font-size:20px;margin-bottom:8px">Ready to submit?</h3>
         <p style="margin:0 0 16px;color:#33405c;font-size:15px">Check your paper against the aims and scope and the instructions above, then submit through the publisher's portal from the journal page.</p>
         <div class="btns">
-          <a class="btn primary" id="ctaInstr" href="#" target="_blank" rel="noopener">Instructions for Authors</a>
+          <a class="btn primary" id="ctaInstr" href="#" target="_blank" rel="noopener">Taylor &amp; Francis author instructions</a>
           <a class="btn" id="ctaAbout" href="#aims" style="border-color:var(--navy);color:var(--navy)">Aims and scope</a>
         </div>
       </div>
@@ -325,9 +339,8 @@
       </div>
       <div class="grid" id="socGrid"></div>
 
-      <h3 class="sub">From our social media</h3>
+      <h3 class="sub" id="postsTitle">From our social media</h3>
       <div class="grid" id="posts"></div>
-      <p class="small" id="postsNote" hidden>Sample posts showing the layout; replace them with real posts and links.</p>
 
       <div class="hash" id="hash"></div>
     </div>
@@ -367,12 +380,13 @@
   $("tagline").textContent = J.tagline;
   $("latestLink").href = L.latest || L.journal;
   $("ctaInstr").href = L.instructions;
+  if (L.styleSheet) { $("styleBox").hidden = false; $("styleLink").href = L.styleSheet; }
   $("boardLink").href = L.board;
   $("siPast").href = L.specialIssues;
   $("aboutText").textContent = "Business History is an international journal concerned with how businesses, organizations and their environment develop over time, and how this influences contemporary organizations. It has been published since " + J.founded + " and is published by " + J.publisher + ".";
   $("aboutMeta").textContent = "ISSN " + J.issnPrint + " (print) · " + J.issnOnline + " (online)";
   $("foot1").textContent = "Business History · ISSN " + J.issnPrint + " (print), " + J.issnOnline + " (online) · " + J.publisher;
-  $("foot2").innerHTML = `<p>${ext(L.journal, "Journal page at Taylor & Francis")}</p><p>${ext(L.instructions, "Instructions for Authors")}</p>` + (J.contactEmail ? `<p>Contact: ${esc(J.contactEmail)}</p>` : "");
+  $("foot2").innerHTML = `<p>${ext(L.journal, "Journal page at Taylor & Francis")}</p><p>${ext(L.instructions, "Taylor & Francis author instructions")}`+(L.styleSheet ? `</p><p>${ext(L.styleSheet, "Journal style sheet (PDF)")}` : "")+`</p>` + (J.contactEmail ? `<p>Contact: ${esc(J.contactEmail)}</p>` : "");
 
   /* menu */
   const mb = $("menuBtn"), nav = $("nav");
@@ -392,7 +406,10 @@
       + (role ? `<div class="role">${esc(role)}</div>` : "")
       + (aff ? `<div class="aff">${esc(aff)}</div>` : "")
       + (e.email ? `<div class="aff">${esc(e.email)}</div>` : "")
-      + (e.bio ? `<p class="bio">${esc(e.bio)}</p>` : "")
+      + (e.bio || (e.links || []).length ? `<details class="edbio"><summary>Bio</summary>`
+          + (e.bio ? `<p class="bio">${esc(e.bio)}</p>` : "")
+          + ((e.links || []).length ? `<p class="edlinks">${e.links.map(l => ext(l.url, l.text)).join(" · ")}</p>` : "")
+          + `</details>` : "")
       + `</div></div>`;
   };
   const GROUPS = [
@@ -403,7 +420,7 @@
   $("edGroups").innerHTML = GROUPS.map(G => {
     const ppl = D.editors.filter(e => G.groups.includes(e.group));
     if (!ppl.length) return "";
-    return `<div class="group-title">${esc(G.title)}</div><div class="grid">` + ppl.map(e => card(e, G.showGroup)).join("") + `</div>`;
+    return `<div class="group-title">${esc(G.title)}</div><div class="grid" style="align-items:start">` + ppl.map(e => card(e, G.showGroup)).join("") + `</div>`;
   }).join("");
 
   /* aims and scope */
@@ -424,11 +441,11 @@
   $("siPast").href = L.specialIssues;
 
   /* guidelines */
-  $("guides").innerHTML = D.guidelines.map((g, i) => `<details${i === 0 ? " open" : ""}><summary><h3>${esc(g.type)}</h3></summary><div class="gbody"><p>${esc(g.intro)}</p>`
+  $("guides").innerHTML = D.guidelines.map((g, i) => `<details><summary><h3>${esc(g.type)}</h3></summary><div class="gbody"><p>${esc(g.intro)}</p>`
     + (g.sections || []).map(sec => `<h4>${esc(sec.h)}</h4>`
         + (sec.p || []).map(p => `<p>${esc(p)}</p>`).join("")
         + (sec.list && sec.list.length ? `<ul class="check">${sec.list.map(p => `<li>${esc(p)}</li>`).join("")}</ul>` : "")).join("")
-    + (g.links && g.links.length ? `<div class="glinks">${g.links.map(l => linkTo(href(l.key), l.text + " →")).join("")}</div>` : "")
+    + (g.links && g.links.length ? `<div class="glinks">${g.links.filter(l => !(l.key in L) || L[l.key]).map(l => linkTo(href(l.key), l.text + " →")).join("")}</div>` : "")
     + `</div></details>`).join("");
 
   /* announcements */
@@ -443,9 +460,8 @@
   }).join("") : `<div class="box small">No announcements at the moment.</div>`;
 
   /* posts */
-  $("posts").innerHTML = D.posts.length ? D.posts.map(p => `<div class="box post"><div class="pm"><b>${esc(p.platform)}</b><span>${esc(fmtYM(p.date))}</span></div><p>${esc(p.text)}</p>${p.url ? ext(p.url, "View post →") : ""}</div>`).join("")
-    : `<div class="box small">Selected posts will appear here.</div>`;
-  $("postsNote").hidden = !D.posts.some(p => p.sample);
+  $("posts").innerHTML = D.posts.map(p => `<div class="box post"><div class="pm"><b>${esc(p.platform)}</b><span>${esc(fmtYM(p.date))}</span></div><p>${esc(p.text)}</p>${p.url ? ext(p.url, "View post →") : ""}</div>`).join("");
+  if (!D.posts.length) { $("postsTitle").hidden = true; $("posts").hidden = true; }
 
 
 

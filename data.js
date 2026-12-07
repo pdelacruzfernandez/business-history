@@ -25,6 +25,8 @@ window.BH_DATA = {
       bookReviewGuidelines: "https://files.taylorandfrancis.com/fbsh-book-review-guideline.pdf",
       peerReviewEditorial: "https://doi.org/10.1080/00076791.2024.2325610",
       board: "https://www.tandfonline.com/action/journalInformation?show=editorialBoard&journalCode=fbsh20",
+      // Journal style sheet (crib sheet) PDF for authors. Paste its link here, or upload the PDF to the repository and put its file name, e.g. "style-sheet.pdf"
+      styleSheet: "",
       siEditorial: "https://doi.org/10.1080/00076791.2015.1060961",
       citationEditorial: "https://doi.org/10.1080/00076791.2017.1386762"
     },
@@ -32,28 +34,46 @@ window.BH_DATA = {
     stats: [
       { value: "1958", label: "First published" },
       { value: "25%", label: "Acceptance rate" },
-      { value: "34 days", label: "Acceptance to online publication" }
+      { value: "34 days", label: "Acceptance to online publication" },
+      { value: "Grade 4", label: "CABS Academic Journal Guide 2024" }
     ],
     contactEmail: "managingeditor [at] businesshistory.info"
   },
 
-  // group: "Editors-in-Chief", "Associate Editors", "Managing Editor", "Social Media Editor"
+  /* group: "Editors-in-Chief", "Associate Editors", "Managing Editor", "Social Media Editor"
+     bio: plain text, shown in a drop-down. links: [{ text: "LinkedIn", url: "https://..." }] */
   editors: [
-    { name: "Christina Lubinski", group: "Editors-in-Chief", affiliation: "Copenhagen Business School", country: "Denmark", bio: "", url: "" },
-    { name: "Niall MacKenzie", group: "Editors-in-Chief", affiliation: "University of Strathclyde", country: "UK", bio: "", url: "" },
-    { name: "Adoración Alvaro-Moya", group: "Associate Editors", affiliation: "CUNEF", country: "Spain", bio: "", url: "" },
-    { name: "Chris Colvin", group: "Associate Editors", affiliation: "Queen's University Belfast", country: "UK", bio: "", url: "" },
-    { name: "Abe de Jong", group: "Associate Editors", affiliation: "University of Groningen, The Netherlands, and Monash University, Australia", country: "", bio: "", url: "" },
-    { name: "Susanna Fellman", group: "Associate Editors", affiliation: "University of Gothenburg", country: "Sweden", bio: "", url: "" },
-    { name: "Valeria Giacomin", group: "Associate Editors", affiliation: "Bocconi University, Milan", country: "Italy", bio: "", url: "" },
-    { name: "Ian Jones", group: "Associate Editors", role: "Book Reviews Editor", affiliation: "University of Sheffield", country: "UK", bio: "", url: "" },
-    { name: "Adam Nix", group: "Associate Editors", affiliation: "University of Birmingham", country: "UK", bio: "", url: "" },
-    { name: "Kevin D. Tennent", group: "Associate Editors", affiliation: "University of York", country: "UK", bio: "", url: "" },
-    { name: "Heidi Tworek", group: "Associate Editors", affiliation: "University of British Columbia", country: "Canada", bio: "", url: "" },
-    { name: "Sean H. Vanatta", group: "Associate Editors", affiliation: "University of Glasgow", country: "UK", bio: "", url: "" },
-    { name: "Nicholas Wong", group: "Associate Editors", affiliation: "Northumbria University", country: "UK", bio: "", url: "" },
-    { name: "Rosanna Nix", group: "Managing Editor", affiliation: "", country: "", email: "managingeditor [at] businesshistory.info", bio: "", url: "" },
-    { name: "Paula de la Cruz-Fernández", group: "Social Media Editor", affiliation: "Freelance Consultant", country: "", bio: "", url: "" }
+    { name: "Christina Lubinski", group: "Editors-in-Chief", affiliation: "Copenhagen Business School", country: "Denmark",
+      bio: "Christina Lubinski is a professor at Copenhagen Business School, Department of Business Humanities and Law. Her research focuses on historical perspectives on entrepreneurship and rethinking entrepreneurship in and for society. She recently published on the “moral turn” in Business History.",
+      links: [ { text: "LinkedIn", url: "https://www.linkedin.com/in/clubinski/" } ] },
+    { name: "Niall G MacKenzie", group: "Editors-in-Chief", affiliation: "University of Strathclyde", country: "UK",
+      bio: "Niall G MacKenzie is a professor and Head of the Hunter Centre for Entrepreneurship, Strategy and Innovation at the University of Strathclyde Business School. His research focuses on business history, entrepreneurship and innovation, Scotch whisky, and regional development. Typically all at once.",
+      links: [ { text: "LinkedIn", url: "https://www.linkedin.com/in/niall-mackenzie-70632a25/" } ] },
+    { name: "Adoración Alvaro-Moya", group: "Associate Editors", affiliation: "CUNEF", country: "Spain", bio: "", links: [] },
+    { name: "Chris Colvin", group: "Associate Editors", affiliation: "Queen's University Belfast", country: "UK",
+      bio: "Chris Colvin is Reader in Economic History at Queen’s Business School, Queen’s University Belfast. His research is across the fields of business, economic and financial history. Among other things, he is currently exploring how changes in patent law shaped innovative firms’ access to finance in the past.",
+      links: [ { text: "LinkedIn", url: "https://www.linkedin.com/in/chriscolvin/" } ] },
+    { name: "Abe de Jong", group: "Associate Editors", affiliation: "University of Antwerp, Belgium, and Monash University, Australia", country: "",
+      bio: "Abe de Jong is Professor of Accounting at the University of Antwerp (Belgium) and Professor of Finance at Monash University (Australia). His research is mainly in business and financial history.",
+      links: [ { text: "LinkedIn", url: "https://www.linkedin.com/in/abe-de-jong-3850185/" } ] },
+    { name: "Susanna Fellman", group: "Associate Editors", affiliation: "University of Gothenburg", country: "Sweden", bio: "", links: [] },
+    { name: "Valeria Giacomin", group: "Associate Editors", affiliation: "Bocconi University, Milan", country: "Italy",
+      bio: "Valeria Giacomin is Assistant Professor of Business and Economic History at the Department of Social and Political Sciences at Bocconi University, Milan. Her work focuses on global agribusiness, spatial dynamics of global capitalism, and entrepreneurial history. She currently also serves as trustee of the Business History Conference.",
+      links: [ { text: "Website", url: "https://www.valeriagiacomin.com/home" }, { text: "LinkedIn", url: "https://www.linkedin.com/in/valeria-giacomin-98760527/" } ] },
+    { name: "Ian Jones", group: "Associate Editors", role: "Book Reviews Editor", affiliation: "University of Sheffield", country: "UK",
+      bio: "Ian Jones is Lecturer in Strategy at the University of Sheffield, UK. His research interests include British banking, uses of the past, corporate archives, organisational memory, corporate philanthropy, the history of the wrestling industry, and the history of the British video games industry.",
+      links: [ { text: "LinkedIn", url: "https://www.linkedin.com/in/ian-jones-aa8a9b8a/" } ] },
+    { name: "Adam Nix", group: "Associate Editors", affiliation: "University of Birmingham", country: "UK", bio: "", links: [] },
+    { name: "Kevin D. Tennent", group: "Associate Editors", affiliation: "University of York", country: "UK", bio: "", links: [] },
+    { name: "Heidi Tworek", group: "Associate Editors", affiliation: "University of British Columbia", country: "Canada", bio: "", links: [] },
+    { name: "Sean H. Vanatta", group: "Associate Editors", affiliation: "University of Glasgow", country: "UK", bio: "", links: [] },
+    { name: "Nicholas Wong", group: "Associate Editors", affiliation: "Northumbria University", country: "UK", bio: "", links: [] },
+    { name: "Rosie Nix", group: "Managing Editor", affiliation: "", country: "", email: "managingeditor [at] businesshistory.info",
+      bio: "Rosie Nix has been managing editor of Business History since 2024, overseeing the peer-review process, copy-editing manuscripts and liaising with publishers. Alongside her editorial role, she also provides editorial consultancy to academic writers and institutions.",
+      links: [] },
+    { name: "Paula de la Cruz-Fernández", group: "Social Media Editor", affiliation: "Freelance Consultant", country: "",
+      bio: "Paula de la Cruz-Fernández is a historian of business and gender. She writes for academic and general public publications, consults on research outreach and history projects, and manages digital projects.",
+      links: [ { text: "LinkedIn", url: "https://www.linkedin.com/in/paula-de-la-cruz-fern%C3%A1ndez-phd/" } ] }
   ],
 
   /* Aims and scope. Written from the journal's published aims and scope;
@@ -75,8 +95,9 @@ window.BH_DATA = {
       "The paper is about the past of businesses, organizations or their environment, not mainly about the present.",
       "It states which of the three contributions it makes and to which debates in business history.",
       "It speaks to an interdisciplinary readership of historians and organization scholars, not only to specialists in one country or industry.",
+      "It recognises the current body of business history literature, including work published in Business History, and builds on it.",
       "It is based on rigorous research with clearly identified sources.",
-      "It follows the journal's referencing style and is anonymized for review."
+      "It follows the journal's referencing style and guidelines, and is anonymized for review."
     ]
   },
 
@@ -84,7 +105,7 @@ window.BH_DATA = {
   publications: [
     { type: "Research articles", icon: "doc",
       description: "Peer-reviewed original research on how firms, organizations and markets have developed over time." },
-    { type: "Perspectives (review articles)", icon: "layers",
+    { type: "Review articles", icon: "layers",
       description: "Syntheses of a topic or research area through a business-historical lens, plus reflective, methodological and opinion pieces." },
     { type: "Comments", icon: "chat",
       description: "Shorter pieces that respond to published work or open a debate on a question for the field." },
@@ -98,13 +119,15 @@ window.BH_DATA = {
 
   // Editorial process, in order
   process: [
-    { title: "Submission", text: "Manuscripts are submitted online through the journal's ScholarOne submission system, reached from the Taylor & Francis journal page, following the Instructions for Authors." },
+    { title: "Submission", text: "Manuscripts are submitted online through the journal's ScholarOne submission system, reached from the Taylor & Francis journal page, following the Taylor & Francis instructions for authors." },
     { title: "Editors-in-chief assessment", text: "The editors-in-chief read every incoming paper. They may decline it at this stage if it does not fit the journal's objectives or has formal shortcomings." },
     { title: "Double-anonymous peer review", text: "Papers that pass the first assessment are assigned to an associate editor, who invites at least two expert reviewers. Authors and reviewers do not know each other's identities. Reviewers assess the contribution, the strength of the argument and any errors, and check for bias, ethical issues and conflicts of interest." },
-    { title: "Decision and revision", text: "The editors decide on the basis of the reviews and their own reading. The decision letter sets out the main concerns in order of importance and a way forward. Typical revision periods are about three months for a major revision and one month for a minor revision; a paper rejected with an invitation to resubmit can come back within about a year. Revised versions usually go to the same reviewers, and the journal generally stops after four rounds. In your response letter, answer every comment." },
-    { title: "Shared reviews", text: "Reviews and the decision letter are shared with the authors and with all the reviewers, so reviewers can see how their colleagues assessed the paper." },
+    { title: "Decision and revision", text: "The editors decide on the basis of the reviews and their own reading. The decision letter sets out the main concerns in order of importance and a way forward. Typical revision periods are about three months for a major revision and one month for a minor revision; a paper rejected with an invitation to resubmit can come back within about a year. Revised versions usually go to the same reviewers. In your response letter, answer every comment." },
+    { title: "Shared reviews", text: "Reviews and the decision letter are shared with the authors and with all the reviewers, so reviewers can see how their peers assessed the paper." },
+    { title: "Further rounds of revision", text: "There is no set number of rounds of revision a paper receives, and it may be recommended for acceptance or rejection at any point. Once it satisfies both the reviewers and the editors, it can proceed towards publication." },
     { title: "Publication", text: "Accepted articles appear online first and are later assigned to an issue. Authors can choose to publish open access (the journal is hybrid, in the Taylor & Francis Open Select program)." }
   ],
+
 
   /* Guidelines by type of contribution. Each opens as a panel.
      intro = opening paragraph; sections = [{ h: heading, p: [paragraphs], list: [bullets] }];
@@ -117,48 +140,46 @@ window.BH_DATA = {
         { h: "Before you submit", list: [
           "Your manuscript must be original and must not be under consideration by another journal. If an earlier version has been published or is under review elsewhere, say so when you submit.",
           "Read the aims and scope and ask yourself what the article contributes to business history as a field. Papers that do not fit the journal's objectives are declined at the first stage.",
-          "Articles are typically 8,000–10,000 words, including notes and references. The publisher's Instructions for Authors set out the current limits for the abstract, keywords, tables and figures."
+          "Articles are typically 8,000–10,000 words, including abstract, tables, references and figure or table captions. If appropriate, supplementary material can be included as a separate file."
         ]},
         { h: "Preparing the manuscript", list: [
           "Review is double-anonymous, so remove your name, affiliation, acknowledgements and any self-identifying references from the manuscript file. Put them on a separate title page.",
           "Write for an interdisciplinary readership: many of our authors and readers work in business and management schools as well as in history and economic history departments.",
           "Follow the referencing rules below from the first submission; manuscripts that are not in the journal's style may be returned before review."
         ]},
-        { h: "Referencing", p: [
-          "Since 2019 Business History has used an in-text author–date system, a version of APA style, in place of endnotes. Cite the author and year in brackets in the text and give full details in a reference list at the end."
+        { h: "Referencing, including archival sources", p: [
+          "Since 2019 Business History has used an in-text author–date system, a version of APA style, in place of endnotes. Cite the author and year in brackets in the text, and give full details in one complete, alphabetised reference list at the end. That single list includes all primary, secondary and archival sources: archival sources are not listed separately."
         ], list: [
           "Standard citation: (Seebohm, 1960).",
           "Undated source: (Wathen, n.d.).",
           "No identifiable author: use the organization, e.g. (World Bank, 1975).",
           "Several documents from the same archive in the same year: add letters, e.g. (World Bank Archive, 1975a, 1975b).",
-          "Business records whose author and date are uncertain: use the title and approximate date, e.g. (The History of Farnsworth, 1948–1952)."
-        ]},
-        { h: "Archival sources", p: [
-          "Two principles apply: give readers enough information to find the document, and be consistent. Where you can, name the author of the letter or memo, put the archive where a publisher would go, and include the call number.",
-          "Reference list example: Seebohm, F. (1960). Diaries, ‘Visit to Nigeria’. Barclays Group Archive (hereafter BGA) 277/3."
+          "Business records whose author and date are uncertain: use the title and approximate date, e.g. (The History of Farnsworth, 1948–1952).",
+          "Archival sources: give readers enough information to find the document, and be consistent. Where you can, name the author of the letter or memo, put the archive where a publisher would go, and include the call number. Example: Seebohm, F. (1960). Diaries, ‘Visit to Nigeria’. Barclays Group Archive (hereafter BGA) 277/3."
         ]},
         { h: "Open access", p: [
           "Business History is a hybrid journal. Authors can publish open access through the Taylor & Francis Open Select program; many institutions and funders cover the article publishing charge."
         ]}
       ],
-      links: [ { key: "instructions", text: "Instructions for Authors" }, { key: "citationEditorial", text: "Editorial on the referencing style" } ]
+      links: [ { key: "styleSheet", text: "Journal style sheet (PDF)" }, { key: "instructions", text: "Taylor & Francis author instructions" }, { key: "citationEditorial", text: "Editorial on the referencing style" } ]
     },
     {
-      type: "Review articles (Perspectives)",
-      intro: "Perspectives articles give a synthesis of a topic or research area through the lens of business history: they review what has been published, analyse it and set out where the field could go. The journal introduced them in 2017. Since 2024 the editors also welcome opinion pieces and reflective or methodological contributions in this category.",
+      type: "Review articles",
+      intro: "Review articles give a synthesis of a topic or research area through the lens of business history: they review what has been published, analyse it and set out where the field could go. The editors also welcome opinion pieces and reflective or methodological contributions in this category.",
       sections: [
         { h: "Start with a proposal", p: [
-          "Because a Perspectives article is a large piece of work, the journal reviews a proposal first. Submit your proposal through the journal's ScholarOne submission system, choosing the Perspectives article type. The editors assess the proposal and, if it is suitable, invite you to submit the full article."
+          "Because a review article is a large piece of work, the journal considers a proposal first. The editors assess the proposal and, if it is suitable, invite you to submit the full article.",
+          "If you would like to propose a review article, please email managingeditor [at] businesshistory.info. We will then be in touch to discuss next steps."
         ], list: [
           "Explain the topic and why a synthesis or reflection is needed now.",
           "Outline the body of literature you will cover and the argument you will make.",
           "Say how the article will contribute to business history and to neighbouring fields."
         ]},
         { h: "Review of the full article", p: [
-          "Invited Perspectives articles go through the journal's normal peer review and follow the same formatting and referencing rules as research articles."
+          "Invited review articles go through the journal's normal peer review and follow the same formatting and referencing rules as research articles."
         ]}
       ],
-      links: [ { key: "perspectivesEditorial", text: "Editorial introducing Perspectives articles" }, { key: "contributionEditorial", text: "2024 editorial on contributions to the journal" } ]
+      links: [ { key: "contributionEditorial", text: "2024 editorial on contributions to the journal" } ]
     },
     {
       type: "Comments",
@@ -244,20 +265,20 @@ window.BH_DATA = {
       tag: "Call for papers",
       title: "Indigenous entrepreneurship under colonialism and beyond: institutional negotiation, exclusion and resilience",
       posted: "2026-06",
-      status: "in progress",
+      status: "In progress – no longer accepting submissions",
       text: "Special issue on Indigenous entrepreneurship, with paper-development workshops at Newcastle Business School, Northumbria University.",
       dates: [
         { label: "Abstracts (800–1,000 words)", date: "1 Oct 2026" },
         { label: "Decisions on abstracts", date: "1 Nov 2026" },
         { label: "Full papers", date: "1 May 2027" }
       ],
-      url: "https://think.taylorandfrancis.com/special_issues/indigenous-entrepreneurship-under-colonialism-and-beyond/"
+      url: "https://callforpapers.taylorandfrancis.com/special_issues/indigenous-entrepreneurship-under-colonialism-and-beyond/"
     },
     {
       tag: "Call for papers",
       title: "Business and cities in the global economy",
       posted: "2026",
-      status: "in progress",
+      status: "Closed",
       text: "Special issue placing cities at the centre of global business history. Guest editors: Valeria Giacomin, Youssef Cassis, Jan Logemann and Chinmay Tumbe.",
       dates: [
         { label: "Abstracts", date: "Apr 2026" },
@@ -296,20 +317,14 @@ window.BH_DATA = {
 
   // Social accounts. Leave url "" until confirmed; the card shows "Link coming soon".
   social: [
-    { platform: "LinkedIn", handle: "", url: "", note: "New issues and calls for proposals." },
-    { platform: "Bluesky", handle: "", url: "", note: "" }
+    { platform: "LinkedIn", handle: "Business History", url: "https://www.linkedin.com/company/business-history/", note: "New issues and calls for proposals." },
+    { platform: "Bluesky", handle: "@businesshistory.bsky.social", url: "https://bsky.app/profile/businesshistory.bsky.social", note: "Follow us on Bluesky." }
   ],
   hashtag: "#bizhis",
 
   /* Selected posts from our social media, newest first. Add by hand:
      copy the text (or a short excerpt), the date and the post's link.
-     Remove "sample: true" entries once real posts are in. */
-  posts: [
-    { platform: "LinkedIn", date: "2026-09", sample: true, url: "",
-      text: "New Collections in Business History: a curated set of articles from the journal around one theme. Authors, get in touch if your work fits a future collection." },
-    { platform: "LinkedIn", date: "2026-06", sample: true, url: "",
-      text: "Have a new book in business history? Our Book Reviews Editor Ian Jones would like to hear from publishers and authors." },
-    { platform: "Bluesky", date: "2026-03", sample: true, url: "",
-      text: "Heading to a conference this season? Tag Business History and send us your photos; we'll share them with the community." }
-  ]
+     Format: { platform: "LinkedIn", date: "2026-12", url: "https://...", text: "..." }
+     Leave the list empty to hide this block. */
+  posts: []
 };
