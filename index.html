@@ -291,7 +291,6 @@
         <a class="btn primary" id="styleLink" href="#" target="_blank" rel="noopener">Open the style sheet (PDF) →</a>
       </div>
       <div class="guides" id="guides"></div>
-      <div class="deadline" style="margin-top:24px"><b>1 September</b><span>Annual deadline for special issue proposals. Past special issues: <a id="siPast" href="#" target="_blank" rel="noopener">browse on Taylor &amp; Francis</a>.</span></div>
     </div>
   </section>
 
@@ -394,7 +393,6 @@
   $("submitLink").href = L.journal;
   if (L.styleSheet) { $("styleBox").hidden = false; $("styleLink").href = L.styleSheet; }
   $("boardLink").href = L.board;
-  $("siPast").href = L.specialIssues;
   $("aboutText").textContent = "Business History is an international journal concerned with how businesses, organizations and their environment develop over time, and how this influences contemporary organizations. It has been published since " + J.founded + " and is published by " + J.publisher + ".";
   $("aboutMeta").textContent = "ISSN " + J.issnPrint + " (print) · " + J.issnOnline + " (online)";
   $("foot1").textContent = "Business History · ISSN " + J.issnPrint + " (print), " + J.issnOnline + " (online) · " + J.publisher;
@@ -450,10 +448,9 @@
   const fmtYM = d => { if (!d) return ""; const p = String(d).split("-"); return p.length > 1 ? M[+p[1]-1] + " " + p[0] : p[0]; };
   const href = k => L[k] || k;
   const linkTo = (u, text) => u.charAt(0) === "#" ? `<a href="${esc(u)}">${esc(text)}</a>` : ext(u, text);
-  $("siPast").href = L.specialIssues;
 
   /* guidelines */
-  $("guides").innerHTML = D.guidelines.map((g, i) => `<details><summary><h3>${esc(g.type)}</h3></summary><div class="gbody"><p>${esc(g.intro)}</p>`
+  $("guides").innerHTML = D.guidelines.map((g, i) => `<details><summary><h3>${esc(g.type)}</h3></summary><div class="gbody">${g.highlight ? `<div class="deadline"><b>${esc(g.highlight.big)}</b><span>${esc(g.highlight.text)}</span></div>` : ""}<p>${esc(g.intro)}</p>`
     + (g.sections || []).map(sec => `<h4>${esc(sec.h)}</h4>`
         + (sec.p || []).map(p => `<p>${esc(p)}</p>`).join("")
         + (sec.list && sec.list.length ? `<ul class="check">${sec.list.map(p => `<li>${esc(p)}</li>`).join("")}</ul>` : "")).join("")

@@ -220,6 +220,7 @@ window.BH_DATA = {
     },
     {
       type: "Special issue proposals",
+      highlight: { big: "1 September", text: "Annual deadline for special issue proposals." },
       intro: "Special issues are very important to the journal: they open up new areas of research and are often widely read. The process is competitive. The editors consider proposals once a year, and only those received by 1 September are assessed. Guest editors hear the decision shortly after, and the journal expects to approve one or two special issues a year. Prospective guest editors are welcome to contact the editors-in-chief before submitting.",
       sections: [
         { h: "What the proposal must include", list: [
