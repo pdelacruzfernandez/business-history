@@ -64,8 +64,8 @@ window.BH_DATA = {
       bio: "Ian Jones is Lecturer in Strategy at the University of Sheffield, UK. His research interests include British banking, uses of the past, corporate archives, organisational memory, corporate philanthropy, the history of the wrestling industry, and the history of the British video games industry.",
       links: [ { text: "LinkedIn", url: "https://www.linkedin.com/in/ian-jones-aa8a9b8a/" } ] },
     { name: "Adam Nix", group: "Associate Editors", affiliation: "University of Birmingham", country: "UK", bio: "Adam Nix is an Associate Professor of Responsible Business at Birmingham Business School. His work focuses on organisations and their relationship with political and market environments, and he has also published extensively on the use of digital archives and sources. Adam was previously the book reviews editor at Business History.", links: [] },
-    { name: "Kevin D. Tennent", group: "Associate Editors", affiliation: "University of York", country: "UK", bio: "Kevin D. Tennent is Reader in Management at the School for Business and Society, University of York. His research focuses on aspects of governance in business history as well as the application of archival methods to teaching and research in the management field. Connect on", links: [{ text: "LinkedIn", url: "https://www.linkedin.com/in/kevin-d-tennent-16712316/" }] },
-    { name: "Heidi Tworek", group: "Associate Editors", affiliation: "University of British Columbia", country: "Canada", bio: "Heidi Tworek is Canada Research Chair and Professor of History and Public Policy at the University of British Columbia, Vancouver, where she directs the Centre for the Study of Democratic Institutions. Connect on ", links: [] },
+    { name: "Kevin D. Tennent", group: "Associate Editors", affiliation: "University of York", country: "UK", bio: "Kevin D. Tennent is Reader in Management at the School for Business and Society, University of York. His research focuses on aspects of governance in business history as well as the application of archival methods to teaching and research in the management field.", links: [{ text: "LinkedIn", url: "https://www.linkedin.com/in/kevin-d-tennent-16712316/" }] },
+    { name: "Heidi Tworek", group: "Associate Editors", affiliation: "University of British Columbia", country: "Canada", bio: "Heidi Tworek is Canada Research Chair and Professor of History and Public Policy at the University of British Columbia, Vancouver, where she directs the Centre for the Study of Democratic Institutions.", links: [] },
     { name: "Sean H. Vanatta", group: "Associate Editors", affiliation: "University of Glasgow", country: "UK", bio: "", links: [] },
     { name: "Nicholas Wong", group: "Associate Editors", affiliation: "Northumbria University", country: "UK", bio: "", links: [] },
     { name: "Rosie Nix", group: "Managing Editor", affiliation: "", country: "", email: "managingeditor [at] businesshistory.info",
@@ -301,16 +301,7 @@ window.BH_DATA = {
         { label: "Final revised papers", date: "Sep 2027" }
       ],
       url: "https://think.taylorandfrancis.com/special_issues/business-cities-in-global-economy/"
-    },
-    {
-      tag: "Call for proposals",
-      title: "Special issue proposals: next deadline 1 September 2027",
-      posted: "",
-      status: "open",
-      text: "The editors assess special issue proposals once a year. See the guidelines for what a proposal must include.",
-      dates: [],
-      url: "#guidelines"
-    },
+    }
   ],
 
   // Social accounts. Leave url "" until confirmed; the card shows "Link coming soon".

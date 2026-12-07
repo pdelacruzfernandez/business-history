@@ -296,21 +296,21 @@
   </section>
 
   <section id="process" class="alt">
-    <div class="wrap two">
-      <div>
-        <div class="head">
-          <div class="kicker">Review process</div>
-          <h2>From submission to publication</h2>
-          <p>Every research article goes through editor screening and anonymized peer review.</p>
-        </div>
-        <ol class="steps" id="steps"></ol>
+    <div class="wrap">
+      <div class="head">
+        <div class="kicker">Review process</div>
+        <h2>From submission to publication</h2>
+        <p>Every research article goes through editor screening and anonymized peer review.</p>
       </div>
-      <div class="box" style="background:var(--mist);border:0">
-        <h3 style="font-size:20px;margin-bottom:8px">Ready to submit?</h3>
-        <p style="margin:0 0 16px;color:#33405c;font-size:15px">Check your paper against the aims and scope and the instructions above, then submit through the publisher's portal from the journal page.</p>
+      <ol class="steps" id="steps" style="max-width:860px"></ol>
+      <div class="latest" style="margin-top:28px">
+        <div>
+          <h2>Ready to submit?</h2>
+          <p>Check your paper against the aims and scope and the instructions for authors, then submit through ScholarOne: on the journal's Taylor &amp; Francis page, click "Go to submission site".</p>
+        </div>
         <div class="btns">
-          <a class="btn primary" id="ctaInstr" href="#" target="_blank" rel="noopener">Taylor &amp; Francis author instructions</a>
-          <a class="btn" id="ctaAbout" href="#aims" style="border-color:var(--navy);color:var(--navy)">Aims and scope</a>
+          <a class="btn primary" id="submitLink" href="#" target="_blank" rel="noopener">Submit at Taylor &amp; Francis →</a>
+          <a class="btn ghost" href="#aims">Aims and scope</a>
         </div>
       </div>
     </div>
@@ -391,7 +391,7 @@
   /* basics */
   $("tagline").textContent = J.tagline;
   $("latestLink").href = L.latest || L.journal;
-  $("ctaInstr").href = L.instructions;
+  $("submitLink").href = L.journal;
   if (L.styleSheet) { $("styleBox").hidden = false; $("styleLink").href = L.styleSheet; }
   $("boardLink").href = L.board;
   $("siPast").href = L.specialIssues;
